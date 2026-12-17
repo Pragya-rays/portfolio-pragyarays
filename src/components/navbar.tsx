@@ -43,13 +43,11 @@ export function Navbar() {
         {/* Mobile Navigation */}
         <div className="md:hidden">
           <Sheet>
-            <SheetTrigger asChild>
-              <button
-                className="rounded-md p-2 hover:bg-accent"
-                aria-label="Open navigation menu"
-              >
-                <Menu className="h-6 w-6" />
-              </button>
+            <SheetTrigger
+              className="rounded-md p-2 hover:bg-accent"
+              aria-label="Open navigation menu"
+            >
+              <Menu className="h-6 w-6" />
             </SheetTrigger>
 
             <SheetContent side="right">
@@ -59,13 +57,17 @@ export function Navbar() {
 
               <div className="mt-8 flex flex-col gap-6">
                 {navLinks.map((link) => (
-                  <SheetClose asChild key={link.name}>
-                    <Link
-                      href={link.href}
-                      className="text-base font-medium text-muted-foreground hover:text-foreground"
-                    >
-                      {link.name}
-                    </Link>
+                  <SheetClose
+                    key={link.name}
+                    nativeButton={false}
+                    render={
+                      <Link
+                        href={link.href}
+                        className="text-base font-medium text-muted-foreground hover:text-foreground"
+                      />
+                    }
+                  >
+                    {link.name}
                   </SheetClose>
                 ))}
               </div>
