@@ -1,5 +1,10 @@
 
+"use client"
+
 import Link from "next/link"
+import { usePathname } from "next/navigation"
+import { Menu } from "lucide-react"
+
 import {
   Sheet,
   SheetContent,
@@ -8,51 +13,70 @@ import {
   SheetTrigger,
   SheetClose,
 } from "@/components/ui/sheet"
-import { Menu } from "lucide-react"
 
 const navLinks = [
   { name: "About Me", href: "/" },
   { name: "Projects", href: "/projects" },
-  { name: "Experience", href: "/experience" },
   { name: "Blog", href: "/blog" },
 ]
 
 export function Navbar() {
+  const pathname = usePathname()
+
   return (
-    <header className="w-full border-b">
-      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
-        
+    <header className="sticky top-0 z-50 w-full bg-[#151515]">
+      <nav className="mx-auto flex h-12 max-w-7xl items-center justify-between px-6 lg:px-10">
+
         {/* Logo */}
-        <Link href="/" className="text-xl font-bold tracking-tight">
+        <Link
+          href="/"
+          className="text-lg font-bold tracking-tight text-[#F5F2F0] hover:text-[#93032E] transition-colors"
+        >
           PR.
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden items-center gap-8 md:flex">
-          {navLinks.map((link) => (
-            <Link
-              key={link.name}
-              href={link.href}
-              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-            >
-              {link.name}
-            </Link>
-          ))}
+        <div className="hidden items-center gap-6 md:flex">
+          {navLinks.map((link) => {
+            const isActive =
+              link.href === "/"
+                ? pathname === "/"
+                : pathname.startsWith(link.href)
+
+            return (
+              <Link
+                key={link.name}
+                href={link.href}
+                className={`relative py-1.5 text-sm font-medium transition-colors ${
+                  isActive
+                    ? "text-[#F5F2F0] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:bg-[#93032E]"
+                    : "text-[#A6A0A2] hover:text-[#F5F2F0]"
+                }`}
+              >
+                {link.name}
+              </Link>
+            )
+          })}
         </div>
 
         {/* Mobile Navigation */}
         <div className="md:hidden">
           <Sheet>
             <SheetTrigger
-              className="rounded-md p-2 hover:bg-accent"
               aria-label="Open navigation menu"
+              className="rounded-md p-2 text-[#F5F2F0] hover:text-[#93032E] transition-colors"
             >
-              <Menu className="h-6 w-6" />
+              <Menu className="h-4 w-4" />
             </SheetTrigger>
 
-            <SheetContent side="right">
+            <SheetContent
+              side="right"
+              className="border-[#292929] bg-[#151515] text-[#F5F2F0]"
+            >
               <SheetHeader>
-                <SheetTitle>Navigation</SheetTitle>
+                <SheetTitle className="text-[#F5F2F0]">
+                  Navigation
+                </SheetTitle>
               </SheetHeader>
 
               <div className="mt-8 flex flex-col gap-6">
@@ -63,7 +87,11 @@ export function Navbar() {
                     render={
                       <Link
                         href={link.href}
-                        className="text-base font-medium text-muted-foreground hover:text-foreground"
+                        className={`text-base font-medium transition-colors ${
+                          pathname === link.href
+                            ? "text-[#93032E]"
+                            : "text-[#A6A0A2] hover:text-[#F5F2F0]"
+                        }`}
                       />
                     }
                   >

@@ -1,5 +1,7 @@
 
-import Link from "next/link"
+import Link from "next/link";
+import { siteConfig } from "@/data/site";
+
 
 const socialLinks = [
   { name: "GitHub", href: "https://github.com/Pragya-rays" },
@@ -14,10 +16,10 @@ export function Footer() {
 
         <div>
           <Link href="/" className="text-xl font-bold">
-            PR.
+            
           </Link>
           <p className="mt-2 text-sm text-muted-foreground">
-          Building what I wish existed.
+          Intent to build.
           </p>
         </div>
 
@@ -37,7 +39,7 @@ export function Footer() {
 
         <p className="text-xs text-muted-foreground">
           © {new Date().getFullYear()} Built with 🤍 by{" "}
-          <span className="font-medium text-foreground">Pragya Rai</span>
+          <span className="font-medium text-foreground">Pragya</span>
         </p>
 
       </div>
