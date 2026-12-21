@@ -1,9 +1,10 @@
 
-"use client"
+"use client";
 
-import Link from "next/link"
-import { usePathname } from "next/navigation"
-import { Menu } from "lucide-react"
+import { LiveClock } from "@/components/live-clock";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Menu } from "lucide-react";
 
 import {
   Sheet,
@@ -12,16 +13,16 @@ import {
   SheetTitle,
   SheetTrigger,
   SheetClose,
-} from "@/components/ui/sheet"
+} from "@/components/ui/sheet";
 
 const navLinks = [
   { name: "About Me", href: "/" },
   { name: "Projects", href: "/projects" },
   { name: "Blog", href: "/blog" },
-]
+];
 
 export function Navbar() {
-  const pathname = usePathname()
+  const pathname = usePathname();
 
   return (
     <header className="sticky top-0 z-50 w-full bg-[#151515]">
@@ -30,18 +31,18 @@ export function Navbar() {
         {/* Logo */}
         <Link
           href="/"
-          className="text-lg font-bold tracking-tight text-[#F5F2F0] hover:text-[#93032E] transition-colors"
+          className="text-lg font-bold tracking-tight text-[#F5F2F0] transition-colors hover:text-[#93032E]"
         >
           PR.
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden items-center gap-6 md:flex">
+        <div className="hidden items-center gap-8 md:flex">
           {navLinks.map((link) => {
             const isActive =
               link.href === "/"
                 ? pathname === "/"
-                : pathname.startsWith(link.href)
+                : pathname.startsWith(link.href);
 
             return (
               <Link
@@ -55,8 +56,13 @@ export function Navbar() {
               >
                 {link.name}
               </Link>
-            )
+            );
           })}
+
+          {/* Live Clock */}
+          <div className="ml-4 border-l border-[#333] pl-5">
+            <LiveClock />
+          </div>
         </div>
 
         {/* Mobile Navigation */}
@@ -64,7 +70,7 @@ export function Navbar() {
           <Sheet>
             <SheetTrigger
               aria-label="Open navigation menu"
-              className="rounded-md p-2 text-[#F5F2F0] hover:text-[#93032E] transition-colors"
+              className="rounded-md p-2 text-[#F5F2F0] transition-colors hover:text-[#93032E]"
             >
               <Menu className="h-4 w-4" />
             </SheetTrigger>
@@ -105,5 +111,5 @@ export function Navbar() {
 
       </nav>
     </header>
-  )
+  );
 }
