@@ -5,7 +5,7 @@ import { getAllPosts } from "@/lib/blog";
 
 export const metadata: Metadata = {
   title: "Blog · Pragya",
-  description: "Notes on tech, life, and what's happening around the world.",
+  description: "Writings on tech, life, and what's happening around the world.",
 };
 
 export default async function BlogPage() {

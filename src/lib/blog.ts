@@ -9,7 +9,7 @@ import type { ComponentType } from "react";
 export const categories = [
   {
     slug: "tech",
-    label: "What's happening (technical)",
+    label: "Technical",
     short: "Tech",
     description: "What I'm building, learning and noticing in tech.",
   },
