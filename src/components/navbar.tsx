@@ -77,33 +77,40 @@ export function Navbar() {
 
             <SheetContent
               side="right"
-              className="border-[#292929] bg-[#151515] text-[#F5F2F0]"
+              className="w-[85vw] max-w-sm border-[#292929] bg-[#151515] p-6 text-[#F5F2F0]"
             >
-              <SheetHeader>
-                <SheetTitle className="text-[#F5F2F0]">
-                  Navigation
+              <SheetHeader className="px-0">
+                <SheetTitle className="text-lg font-semibold text-[#F5F2F0]">
+                  Navigate
                 </SheetTitle>
               </SheetHeader>
 
-              <div className="mt-8 flex flex-col gap-6">
-                {navLinks.map((link) => (
-                  <SheetClose
-                    key={link.name}
-                    nativeButton={false}
-                    render={
-                      <Link
-                        href={link.href}
-                        className={`text-base font-medium transition-colors ${
-                          pathname === link.href
-                            ? "text-[#93032E]"
-                            : "text-[#A6A0A2] hover:text-[#F5F2F0]"
-                        }`}
-                      />
-                    }
-                  >
-                    {link.name}
-                  </SheetClose>
-                ))}
+              <div className="mt-12 flex flex-col gap-8 px-2">
+                {navLinks.map((link) => {
+                  const isActive =
+                    link.href === "/"
+                      ? pathname === "/"
+                      : pathname.startsWith(link.href);
+
+                  return (
+                    <SheetClose
+                      key={link.name}
+                      nativeButton={false}
+                      render={
+                        <Link
+                          href={link.href}
+                          className={`block w-full text-lg font-medium transition-colors ${
+                            isActive
+                              ? "text-[#93032E]"
+                              : "text-[#A6A0A2] hover:text-[#F5F2F0]"
+                          }`}
+                        />
+                      }
+                    >
+                      {link.name}
+                    </SheetClose>
+                  );
+                })}
               </div>
             </SheetContent>
           </Sheet>
