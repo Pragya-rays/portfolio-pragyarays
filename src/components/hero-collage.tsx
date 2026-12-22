@@ -78,7 +78,7 @@ export function HeroCollage({ className }: { className?: string }) {
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-[-8%] top-[5%] z-[15] font-mono text-[clamp(2.75rem,7vw,4.5rem)] font-bold leading-[0.95] tracking-tight text-transparent [-webkit-text-stroke:1px_rgba(245,242,240,0.45)]"
+        className="pointer-events-none absolute right-0 top-[5%] sm:right-[-8%] z-[15] font-mono text-[clamp(2.75rem,7vw,4.5rem)] font-bold leading-[0.95] tracking-tight text-transparent [-webkit-text-stroke:1px_rgba(245,242,240,0.45)]"
       >
         {c.outlineWords.map((word, i) => (
           <div key={i} className={i % 2 ? "opacity-50" : undefined}>
@@ -89,7 +89,7 @@ export function HeroCollage({ className }: { className?: string }) {
 
       {/* ── Photo ────────────────────────────────────────────────── */}
 
-      <div className="absolute inset-x-[17%] bottom-[7%] top-[3%] z-10 overflow-hidden rounded-t-[2rem] [mask-image:linear-gradient(to_bottom,black_72%,transparent)]">
+      <div className="absolute inset-x-[8%] bottom-[7%] top-[3%] z-10 sm:inset-x-[17%] overflow-hidden rounded-t-[2rem] [mask-image:linear-gradient(to_bottom,black_72%,transparent)]">
         <Image
           src={PHOTO}
           alt="Pragya Rai"
@@ -140,7 +140,7 @@ export function HeroCollage({ className }: { className?: string }) {
       <div
         className={cn(
           glass,
-          "absolute right-[-11%] top-[21%] z-20 w-[39%] overflow-hidden rounded-xl font-mono text-[10px] leading-relaxed",
+          "absolute right-[-11%] top-[21%] z-20 hidden w-[39%] overflow-hidden sm:block rounded-xl font-mono text-[10px] leading-relaxed",
         )}
       >
         <div className="flex items-center gap-1.5 border-b border-white/15 px-3 py-2">
@@ -171,7 +171,7 @@ export function HeroCollage({ className }: { className?: string }) {
       {/* Now playing */}
       <SmartLink
         href={c.nowPlaying.href}
-        className="group absolute left-[-4%] top-[40%] z-20 flex items-center"
+        className="group absolute left-[-4%] top-[40%] z-20 hidden items-center sm:flex"
       >
         <span
           className={cn(
@@ -205,7 +205,7 @@ export function HeroCollage({ className }: { className?: string }) {
         aria-hidden="true"
         className={cn(
           glass,
-          "absolute left-[-6%] top-[60%] z-20 grid size-10 place-items-center rounded-full text-[#F5F2F0]",
+          "absolute left-[-6%] top-[60%] z-20 hidden size-10 sm:grid place-items-center rounded-full text-[#F5F2F0]",
         )}
       >
         <CodeXml className="size-4" />
@@ -214,7 +214,7 @@ export function HeroCollage({ className }: { className?: string }) {
       {/* See more pill */}
       <SmartLink
         href={c.morePill.href}
-        className={cn(pill, "absolute right-[-4%] top-[61%] z-20")}
+        className={cn(pill, "absolute right-[-4%] top-[61%] z-20 hidden sm:inline-flex")}
       >
         {c.morePill.label}
         <ArrowUpRight className="size-3.5" />
@@ -224,7 +224,7 @@ export function HeroCollage({ className }: { className?: string }) {
       <div
         className={cn(
           glass,
-          "absolute bottom-[11%] left-[-3%] z-20 flex w-[56%] items-center gap-3 rounded-2xl p-3 pr-4",
+          "absolute bottom-[11%] left-0 z-20 flex w-[78%] items-center sm:left-[-3%] sm:w-[56%] gap-3 rounded-2xl p-3 pr-4",
         )}
       >
         <div className="relative size-11 shrink-0 overflow-hidden rounded-full ring-1 ring-white/40">
@@ -255,7 +255,7 @@ export function HeroCollage({ className }: { className?: string }) {
         href={c.hashtag.href}
         className={cn(
           glass,
-          "absolute bottom-[15%] right-[-2%] z-20 inline-flex items-center gap-5 rounded-full px-5 py-3 font-mono text-xs text-[#F5F2F0] transition-colors hover:border-[#93032E]",
+          "absolute bottom-[15%] right-[-2%] z-20 hidden items-center gap-5 sm:inline-flex rounded-full px-5 py-3 font-mono text-xs text-[#F5F2F0] transition-colors hover:border-[#93032E]",
         )}
       >
         {c.hashtag.label}

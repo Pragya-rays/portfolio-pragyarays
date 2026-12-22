@@ -53,8 +53,8 @@ export default function Home() {
 
         </div>
 
-        {/* Right: Photo collage */}
-        <HeroCollage className="hidden sm:block" />
+        {/* Right: Photo collage (shown above the text on phone and tablet) */}
+        <HeroCollage className="order-first lg:order-none" />
 
       </section>
     </div>
