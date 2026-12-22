@@ -26,7 +26,7 @@ export default function Home() {
             Computer Science Student & Full-Stack Developer.
           </h2>
 
-          <div className="mt-4 space-y-3 text-base leading-7 text-pretty text-[#A6A0A2] lg:mt-[1.8vh] lg:text-[15px] lg:leading-[1.7]">
+          <div className="mt-4 space-y-3 text-justify text-base leading-7 text-wrap text-[#A6A0A2] sm:text-pretty hyphens-auto sm:text-left sm:hyphens-none lg:mt-[1.8vh] lg:text-[15px] lg:leading-[1.7]">
             <p>
               I&apos;ve always been drawn to technology, from exploring new tools to understanding how things work and building for the web. Over time, that curiosity has grown into a genuine interest in software development and everything happening around tech.
             </p>
