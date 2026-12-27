@@ -2,7 +2,7 @@
 
 Personal portfolio and blog of Pragya, a Computer Science student and full-stack developer.
 
-**Live site:** https://portfolio-pragyaray.vercel.app
+**Live site:** https://portfolio-pragyarays.vercel.app
 
 ## Built with
 
