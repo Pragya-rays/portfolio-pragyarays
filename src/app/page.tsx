@@ -1,5 +1,5 @@
 import { HeroCollage } from "@/components/hero-collage";
-import { siteConfig } from "@/data/site";
+import Link from "next/link";
 
 export default function Home() {
   return (
@@ -43,12 +43,12 @@ export default function Home() {
               Open to Work: Full-Time, Freelance, or Collabs.
             </h3>
 
-            <a
-              href={`mailto:${siteConfig.email}`}
+            <Link
+              href="/contact"
               className="text-sm font-medium text-[#F5F2F0] underline decoration-[#93032E] underline-offset-8 transition-colors hover:text-[#93032E] lg:text-base"
             >
               Let&apos;s talk ↗
-            </a>
+            </Link>
           </div>
 
         </div>
