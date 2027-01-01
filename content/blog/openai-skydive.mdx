@@ -1,0 +1,62 @@
+export const metadata = {
+  title: "I Let OpenAI’s Skydive Use My Laptop",
+  date: "2026-12-29",
+  category: "tech",
+  excerpt: "I gave it a task out loud and watched it work, then looked into how it does it.",
+};
+
+Your laptop using itself while you talk to it, in real time. That’s crazy, right?
+
+Using a computer has always meant learning how to operate it. Photoshop is a skill, Excel is a skill, even typing fast is a skill. Most people never learn most of them, so most of what a computer can do has always stayed out of reach. But almost everyone knows how to talk, and I’m a very verbal thinker myself, so the idea of just telling my laptop what I want got me straight away.
+
+That’s where computer-use AI is heading, and OpenAI’s Skydive is the latest step. It watches your screen continuously, listens as you speak and controls the computer while you’re still talking. I wanted to see if it holds up, and then figure out how it works.
+
+## Trying it out
+
+I gave it a fairly simple task:
+
+> “Open YouTube, search for Cocomelon, open the channel, find its most-viewed Short, copy its link, and send it to my friend on WhatsApp.”
+
+And it did. It found the Short, copied the link, switched to WhatsApp and sent it, all on my actual laptop screen, without me touching a thing. Then I asked it to delete the message for everyone, and it did that smoothly too.
+
+I’m used to asking a chatbot something and getting text back, so watching one move around my own apps felt very different. It also made me wonder how it does all this while you’re still talking to it.
+
+## How it works
+
+Earlier computer-use tools mostly ran on screenshots. The model asked for one, studied it, took an action, then asked for another to see what had changed. Imagine using your laptop by taking a photo of the screen after every click. It works, but you’re always waiting for the next picture.
+
+Skydive gets a live video feed of your whole desktop instead, so it can see what’s happening even while its own actions are still running. Your voice reaches it the same way, as a continuous stream, so it can start before you’ve finished your sentence.
+
+Getting there took more than swapping screenshots for video. OpenAI says it rebuilt its computer-use setup from the ground up, both the part that feeds audio and images to the model and the software connecting the model to your computer.
+
+## How much faster is it?
+
+OpenAI tested it on OSWorld 2.1, a benchmark for how well AI models complete tasks across desktop apps. By its own numbers, Skydive finished tasks in around 2 minutes, against about 11 for the existing version. That’s more than 5× faster, at similar accuracy.
+
+Response time improved even more: 17× faster on the Default tier and 26× on the Fastest, compared with existing ChatGPT computer use.
+
+What I find most interesting is that the response-time comparison used the same model. The gain came from the system around it. A model can know exactly what to do and still feel painfully slow if it takes forever to see the screen and act.
+
+## What stops it from doing something stupid?
+
+An AI that can send messages from your laptop in real time can also send the wrong message in real time, so the safety checks have to be just as fast.
+
+OpenAI says Skydive’s safeguards monitor what it’s about to say or do and can block an action before it happens. You can interrupt it whenever you like, and your input takes priority. Before things like sending a message or permanently deleting a file, it’s meant to pause and ask you first.
+
+I think that’s the right balance. I’m happy to hand over the boring, repetitive stuff, but I want a say before anything I can’t take back.
+
+## Where it still falls short
+
+Skydive can’t speed up the apps it’s using. If a website takes several seconds to load, or an app is slow to generate an image preview, it has to wait like the rest of us. Some apps also limit how quickly actions can be performed.
+
+So you’ll spend less time clicking around, but not every task becomes instant. OpenAI acknowledges this and says it plans to keep improving it.
+
+## It can teach you, too
+
+Skydive can also show you where to click, using on-screen annotations. If you’re opening a complicated app for the first time, you can say what you’re trying to do and have it walk you through, instead of losing hours to the interface. And you can take over whenever you want.
+
+OpenAI’s pitch is that this makes computers easier for anyone, however well they know the software. Of everything here, that’s the part I’d most like to see work.
+
+## So, Are We Done Clicking Things?
+
+Not yet. But my laptop is using itself while I talk to it, and the more I think about that, the crazier it gets. My mom thinks I’m going nuts. She might be right.
