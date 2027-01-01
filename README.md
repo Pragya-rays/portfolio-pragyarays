@@ -8,6 +8,7 @@ Personal portfolio and blog of Pragya, a Computer Science student and full-stack
 
 - **Home** (`/`) – intro and photo collage
 - **Blog** (`/blog`) – posts sorted by date, with technical, personal and world categories
+- **Books** (`/books`) – books I have read and recommend
 - **Contact** (`/contact`) – ways to hire me, work together or send a DM
 
 ## Built with
@@ -41,10 +42,14 @@ export const metadata = {
 
 Then write normal Markdown underneath.
 
+## Add a book
+
+Add an entry to the list in `src/data/books.ts`. Only the title and author are required; the cover is found from the ISBN.
+
 ## Project structure
 
 - `src/app` – pages and routes
 - `src/components` – UI components
-- `src/data` – site details, homepage and contact page content
+- `src/data` – site details, homepage, books and contact page content
 - `src/lib` – blog loading and helpers
 - `content/blog` – blog posts in MDX

@@ -19,6 +19,7 @@ const navLinks = [
   { name: "About Me", href: "/" },
   { name: "Projects", href: "/projects" },
   { name: "Blog", href: "/blog" },
+  { name: "Books", href: "/books" },
 ];
 
 export function Navbar() {
